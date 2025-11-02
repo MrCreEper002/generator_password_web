@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}История генераций - PassGen Pro{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <h2>📊 История генераций</h2>
+        
+        {% if history %}
+            <div class="history-controls">
+                <button class="btn btn-secondary" onclick="clearHistory()">Очистить историю</button>
+            </div>
+            
+            <div class="history-list">
+                {% for item in history|reverse %}
+                <div class="history-item strength-{{ item.strength }}">
+                    <div class="history-password">
+                        <code>{{ item.password }}</code>
+                        <button class="copy-btn small" onclick="copyHistoryText('{{ item.password }}')" title="Копировать">
+                            📋
+                        </button>
+                    </div>
+                    <div class="history-meta">
+                        <span class="history-type">{{ item.type }}</span>
+                        <span class="history-length">{{ item.length }} симв.</span>
+                        <span class="history-strength badge-{{ item.strength }}">{{ item.strength }}</span>
+                        <span class="history-time">{{ item.timestamp[:16].replace('T', ' ') }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-history">
+                <p>Здесь будет отображаться история сгенерированных паролей</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

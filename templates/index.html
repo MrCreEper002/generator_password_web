@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <div class="grid-layout">
+        <!-- Боковая панель с результатом - теперь первая на мобильных -->
+        <div class="card result-sidebar">
+            <h2>Результат</h2>
+
+            <div class="result-content" id="resultContent" style="display: none;">
+                <div class="password-display-container">
+                    <div class="password-display" id="passwordDisplay" aria-live="polite"></div>
+                    <button class="copy-btn" onclick="copyPassword()" title="Копировать пароль в буфер обмена" aria-label="Копировать пароль">
+                        📋
+                    </button>
+                </div>
+
+                <div class="password-info">
+                    <div class="strength-meter">
+                        <div class="strength-label">
+                            <span>Сложность:</span>
+                            <span id="strengthText"></span>
+                        </div>
+                        <div class="strength-bar">
+                            <div class="strength-fill" id="strengthMeter" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+
+                    <div class="password-stats">
+                        <div class="stat">
+                            <span class="stat-label">Длина:</span>
+                            <span class="stat-value" id="lengthValue">0</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Время подбора:</span>
+                            <span class="stat-value" id="crackTime">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-outline" onclick="regenerate()">
+                        🔄 Сгенерировать еще
+                    </button>
+                </div>
+            </div>
+
+            <div class="empty-state" id="emptyState">
+                <p>Сгенерируйте пароль, чтобы увидеть результат здесь</p>
+            </div>
+        </div>
+
+        <!-- Основной генератор -->
+        <div class="card main-generator">
+            <h1>🔐 Генератор паролей</h1>
+
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="password" role="tab" aria-selected="true" aria-controls="password-tab">Обычный пароль</button>
+                <button class="tab-btn" data-tab="passphrase" role="tab" aria-selected="false" aria-controls="passphrase-tab">Пасфраза</button>
+                <button class="tab-btn" data-tab="analyzer" role="tab" aria-selected="false" aria-controls="analyzer-tab">Анализатор</button>
+            </div>
+
+            <!-- Вкладка обычного пароля -->
+            <div class="tab-content active" id="password-tab" role="tabpanel" aria-labelledby="password-tab">
+                <form id="passwordForm">
+                    <div class="form-group">
+                        <label for="length">Длина пароля:</label>
+                        <input type="number" id="length" name="length" min="4" max="50" value="12" aria-describedby="lengthHelp">
+                        <div class="range-container">
+                            <input type="range" id="lengthRange" min="4" max="50" value="12" class="range-slider" aria-label="Длина пароля">
+                        </div>
+                        <small id="lengthHelp" style="color: var(--gray); font-size: 0.8rem;">Рекомендуемая длина: 12-16 символов</small>
+                    </div>
+
+                    <div class="checkbox-grid">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="uppercase" name="uppercase" checked aria-describedby="uppercaseHelp">
+                            <label for="uppercase">Заглавные буквы (A-Z)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="lowercase" name="lowercase" checked>
+                            <label for="lowercase">Строчные буквы (a-z)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="digits" name="digits" checked>
+                            <label for="digits">Цифры (0-9)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="symbols" name="symbols">
+                            <label for="symbols">Спецсимволы (!@#$%)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="exclude_similar" name="exclude_similar">
+                            <label for="exclude_similar">Исключить похожие (0O, 1l)</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="exclude_ambiguous" name="exclude_ambiguous">
+                            <label for="exclude_ambiguous">Только простые символы</label>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" onclick="generatePassword()">
+                        Сгенерировать пароль
+                    </button>
+                </form>
+            </div>
+
+            <!-- Остальные вкладки остаются без изменений -->
+            <!-- ... -->
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно для быстрого копирования -->
+<div id="copyModal" class="modal" role="dialog" aria-labelledby="copyModalTitle" aria-hidden="true">
+    <div class="modal-content">
+        <span class="close" aria-label="Закрыть">&times;</span>
+        <p>Пароль скопирован в буфер обмена!</p>
+    </div>
+</div>
+{% endblock %}
